@@ -1,8 +1,135 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#100b1d"><title>After Hours — Multiplayer Party Cards</title><link rel="stylesheet" href="/style.css"></head><body>
-<div class="background"></div><div class="app">
-<header><div class="brand"><span class="logo">✦</span><div><div class="eyebrow">THE PARTY STARTS HERE</div><h1>AFTER <em>HOURS</em> <small>18+</small></h1></div></div><div class="live" id="connection"><span class="dot"></span> READY</div></header>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <meta name="theme-color" content="#100b1d">
+  <title>After Hours — Multiplayer Party Cards</title>
+  <link rel="stylesheet" href="/style.css">
+  </head>
+  <body>
+<div class="background">
+</div>
+    <div class="app">
+<header>
+  <div class="brand"><span class="logo">✦</span>
+    <div>
+      <div class="eyebrow">THE PARTY STARTS HERE</div>
+      <h1>AFTER <em>HOURS</em> </h1>
+    </div>
+  </div>
+  <div class="live" id="connection"><span class="dot"></span> READY</div>
+</header>
 <main>
-<section id="welcome" class="panel welcome"><div class="ornament">✦ &nbsp; ♠ &nbsp; ✦</div><h2>One room.<br><em>Every screen.</em></h2><p class="lead">Create a party, invite your friends, and reveal cards together in real time.</p><label for="playerName">YOUR NAME</label><input id="playerName" maxlength="30" autocomplete="nickname" placeholder="What should we call you?"><div class="btnrow"><button id="create" class="primary">CREATE ROOM <span>→</span></button></div><div class="or">OR JOIN YOUR FRIENDS</div><label for="roomCode">ROOM CODE</label><input id="roomCode" maxlength="6" placeholder="E.G. A1B2C3" autocapitalize="characters" class="codeinput"><button id="join" class="secondary full">JOIN A ROOM <span>↗</span></button><p class="micro">Adults 18+ only. No pressure, no required drinking, and every card can be skipped.</p></section>
-<section id="room" class="hidden"><div class="panel"><div class="between"><div><div class="eyebrow">PARTY LOBBY</div><h2>You're in.</h2></div><div class="chip" id="roomCodeDisplay">—</div></div><p class="muted">Share this link. Friends join on their own devices, in the order they arrive.</p><div class="invite"><input id="inviteLink" readonly aria-label="Invite URL"><button id="copyInvite" class="secondary">COPY LINK</button></div><div class="between titleline"><h3>Players <span id="count">0</span> / 20</h3><span class="muted tiny">JOIN ORDER = TURN ORDER</span></div><div id="roster" class="roster"></div><div id="hostSettings" class="hidden"><div class="divider"></div><label for="level">CARD INTENSITY</label><select id="level"><option value="both">🌶 Spicy + 🔥 Wild</option><option value="spicy">🌶 Spicy only</option><option value="wild">🔥 Wild only</option></select><button id="start" class="primary full">SHUFFLE & START GAME <span>→</span></button><p class="micro">At least 2 players to start.</p><div class="divider"></div><div class="between"><h3>Custom cards</h3><button id="toggleEditor" class="textbtn">+ ADD A CARD</button></div><form id="editor" class="hidden editor"><div class="inputgrid"><div><label for="type">CATEGORY</label><select id="type"><option>TRUTH</option><option>DARE</option><option>DRINK</option><option>NEVER HAVE I EVER</option><option>GROUP VOTE</option><option>HOT TAKE</option></select></div><div><label for="customLevel">INTENSITY</label><select id="customLevel"><option value="wild">🔥 Wild</option><option value="spicy">🌶 Spicy</option></select></div></div><label for="prompt">YOUR CARD</label><textarea id="prompt" maxlength="350" rows="3" placeholder="Enter your own challenge..." required></textarea><button type="submit" class="secondary full">SAVE CUSTOM CARD</button></form><div id="customList" class="customlist"></div></div><p id="guestWaiting" class="notice hidden">Waiting for the host to start the game…</p></div></section>
-<section id="game" class="hidden"><div class="panel gamepanel"><div class="between"><div><div class="eyebrow">ROOM <span id="gameRoom">—</span></div><h2 id="turnTitle">It's your turn</h2><p class="muted" id="turnSubtitle">The deck is ready.</p></div><div class="step" id="progress">1 / 10</div></div><div id="card" class="card" aria-live="polite"><div class="card-inner"><div class="category" id="cardType">AFTER HOURS</div><div class="crest" id="cardCrest">✦</div><div class="cardText" id="cardText">The next card is waiting.</div><div class="cardFooter" id="cardFooter">YOUR NIGHT. YOUR RULES.</div></div></div><div class="actions"><button id="reveal" class="primary full hidden">REVEAL MY CARD <span>✦</span></button><button id="next" class="primary full hidden">NEXT PLAYER <span>→</span></button><button id="skip" class="secondary full hidden">SKIP THIS CARD</button><div id="watching" class="notice hidden">Watching the current player…</div><button id="rematch" class="secondary full hidden">RETURN TO LOBBY / NEW ROUND</button></div><div class="divider"></div><div class="between"><h3>Turn order</h3><span class="tiny muted">LIVE SYNC</span></div><div id="gameRoster" class="roster compact"></div></div></section>
-<div class="foot">✦ &nbsp; 18+ • All challenges consensual • Water and soft drinks welcome &nbsp; ✦</div></main></div><div id="toast" role="status" class="toast hidden"></div><script src="/app.js" defer></script></body></html>
+<section id="welcome" class="panel welcome">
+  <div class="ornament">✦ &nbsp; ♠ &nbsp; ✦</div>
+  <h2>One room.<br><em>Every screen.</em></h2>
+  <p class="lead">Create a party, invite your friends, and reveal cards together in real time.</p>
+  <label for="playerName">YOUR NAME</label>
+  <input id="playerName" maxlength="30" autocomplete="nickname" placeholder="What should we call you?">
+  <div class="btnrow"><button id="create" class="primary">CREATE ROOM <span>→</span></button></div>
+  <div class="or">OR JOIN YOUR FRIENDS</div>
+  <label for="roomCode">ROOM CODE</label>
+  <input id="roomCode" maxlength="6" placeholder="E.G. A1B2C3" autocapitalize="characters" class="codeinput">
+  <button id="join" class="secondary full">JOIN A ROOM <span>↗</span></button>
+</section>
+<section id="room" class="hidden">
+  <div class="panel">
+    <div class="between">
+      <div>
+        <div class="eyebrow">PARTY LOBBY</div>
+        <h2>You're in.</h2>
+      </div>
+      <div class="chip" id="roomCodeDisplay">—</div>
+    </div>
+    <p class="muted">Share this link. Friends join on their own devices, in the order they arrive.</p>
+    <div class="invite">
+      <input id="inviteLink" readonly aria-label="Invite URL">
+      <button id="copyInvite" class="secondary">COPY LINK</button>
+    </div>
+    <div class="between titleline">
+      <h3>Players <span id="count">0</span> / 20</h3>
+      <span class="muted tiny">JOIN ORDER = TURN ORDER</span>
+    </div>
+    <div id="roster" class="roster"></div>
+    <div id="hostSettings" class="hidden">
+      <div class="divider"></div>
+      <button id="start" class="primary full">SHUFFLE & START GAME <span>→</span>
+      </button>
+      <p class="micro">At least 2 players to start.</p>
+      <div class="divider">
+      </div>
+      <div class="between">
+        <h3>Custom cards</h3>
+        <button id="toggleEditor" class="textbtn">+ ADD A CARD</button>
+      </div>
+      <form id="editor" class="hidden editor">
+        <div class="inputgrid">
+          <div>
+            <label for="type">CATEGORY</label>
+            <select id="type">
+              <option>TRUTH</option>
+              <option>DARE</option>
+              <option>DRINK</option>
+              <option>CHALLENGE</option>
+            </select>
+          </div>
+        </div>
+        <label for="prompt">YOUR CARD</label>
+        <textarea id="prompt" maxlength="350" rows="3" placeholder="Enter your own challenge..." required>
+        </textarea>
+        <button type="submit" class="secondary full">SAVE CUSTOM CARD</button>
+      </form>
+      <div id="customList" class="customlist">
+      </div>
+    </div>
+    <p id="guestWaiting" class="notice hidden">Waiting for the host to start the game…</p>
+  </div>
+</section>
+<section id="game" class="hidden">
+  <div class="panel gamepanel">
+    <div class="between">
+      <div>
+      <div class="eyebrow">ROOM <span id="gameRoom">—</span>
+      </div>
+        <h2 id="turnTitle">It's your turn</h2>
+        <p class="muted" id="turnSubtitle">The deck is ready.</p>
+      </div>
+      <div class="step" id="progress">1 / 10</div>
+    </div>
+    <div id="card" class="card" aria-live="polite">
+      <div class="card-inner">
+        <div class="category" id="cardType">AFTER HOURS</div>
+        <div class="crest" id="cardCrest">✦</div>
+        <div class="cardText" id="cardText">The next card is waiting.</div>
+        <div class="cardFooter" id="cardFooter">YOUR NIGHT. YOUR RULES.</div>
+      </div>
+    </div>
+    <div class="actions">
+      <button id="reveal" class="primary full hidden">REVEAL MY CARD <span>✦</span>
+      </button>
+      <button id="next" class="primary full hidden">NEXT PLAYER <span>→</span>
+      </button>
+      <button id="skip" class="secondary full hidden">SKIP THIS CARD</button>
+      <div id="watching" class="notice hidden">Watching the current player…</div>
+      <button id="rematch" class="secondary full hidden">RETURN TO LOBBY / NEW ROUND</button>
+    </div>
+    <div class="divider">
+    </div>
+    <div class="between">
+      <h3>Turn order</h3>
+      <span class="tiny muted">LIVE SYNC</span>
+    </div>
+    <div id="gameRoster" class="roster compact">
+    </div>
+  </div>
+</section>
+<div class="foot">✦ &nbsp; 18+ • All challenges consensual • Water and soft drinks welcome &nbsp; ✦</div>
+</main>
+    </div>
+    <div id="toast" role="status" class="toast hidden">
+    </div>
+    <script src="/app.js" defer>
+    </script>
+  </body>
+</html>
